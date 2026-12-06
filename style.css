@@ -1,0 +1,269 @@
+﻿/* Статья об исправлении прикуса — лёгкая редакционная вёрстка */
+/* Основная колонка для чтения, правая колонка для источников и врезок. */
+:root {
+  color-scheme: light;
+  --ink: #202526;
+  --muted: #656f70;
+  --light: #eff2f1;
+  --line: #e2e8e5;
+  --accent: #286f67;
+  --accent-dark: #18564f;
+  --paper: #fff;
+  --content-width: 700px;
+  --page-width: 1180px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img, picture, video, svg { max-width: 100%; }
+img { display: block; height: auto; }
+a { color: var(--accent); text-decoration-color: #b7cfca; text-underline-offset: .17em; }
+a:hover { color: var(--accent-dark); text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: #d7eee9; color: var(--ink); }
+p { margin: 0 0 1.2em; }
+h1, h2, h3, h4 { color: #172020; margin: 0; font-weight: 700; text-wrap: balance; }
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -.032em;
+  max-width: 980px;
+  margin: 0 0 24px;
+}
+h2 {
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.026em;
+  margin: 66px 0 23px;
+}
+h3 { font-size: 20px; line-height: 1.3; margin: 38px 0 15px; }
+h4 { font-size: 17px; line-height: 1.4; margin: 26px 0 10px; }
+h1 + p, .lead, .intro, .subtitle, .dek {
+  font-size: clamp(19px, 2.1vw, 23px);
+  line-height: 1.52;
+  color: #424e4d;
+  max-width: 820px;
+}
+strong, b { font-weight: 700; }
+ul, ol { padding-left: 1.35em; margin: 0 0 1.35em; }
+li { padding-left: .12em; margin: 0 0 .45em; }
+li::marker { color: #6a8f88; }
+blockquote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2.3vw, 27px);
+  line-height: 1.47;
+  padding: 3px 0 3px 25px;
+  margin: 35px 0 42px;
+  border-left: 3px solid #b7d8d0;
+  color: #344340;
+}
+blockquote p:last-child { margin-bottom: 0; }
+hr { height: 1px; border: 0; background: var(--line); margin: 52px 0; }
+small, .muted, .meta, .eyebrow, .kicker { color: var(--muted); }
+small, .meta, .eyebrow, .kicker { font-size: 13px; letter-spacing: .01em; }
+header, footer, nav, main, article, aside, section { min-width: 0; }
+
+
+/* Поддержка распространённых имён контейнеров в HTML. */
+.page, .site, .site-container, .container, .wrapper, .wrap,
+.site-wrap, .shell, .article-shell {
+  width: min(calc(100% - 48px), var(--page-width));
+  margin-left: auto;
+  margin-right: auto;
+}
+main { min-height: 55vh; }
+.site-header, .topbar, .masthead, header.site-header {
+  padding: 22px 0;
+  margin-bottom: 38px;
+  border-bottom: 1px solid var(--line);
+}
+.site-header a, .topbar a, .masthead a { text-decoration: none; }
+.site-header nav, .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.article-header, .hero, .intro-block, .article-intro { margin: 34px 0 48px; }
+.article-header .kicker, .hero .kicker { margin-bottom: 18px; }
+.article-header .lead, .hero .lead { max-width: 830px; }
+
+
+/* Двухколоночная статья. Правые ссылки — второстепенные, без тяжёлых карточек. */
+.layout, .article-layout, .reading-layout, .article-grid,
+.main-grid, .content-grid, .columns, .two-columns {
+  display: grid;
+  grid-template-columns: minmax(0, var(--content-width)) minmax(200px, 270px);
+  column-gap: clamp(36px, 5vw, 78px);
+  align-items: start;
+}
+.article, .article-content, .article-body, .prose,
+.content, .story, .main-content, main > article {
+  min-width: 0;
+}
+.article p, .article-content p, .article-body p, .prose p, .story p { max-width: 70ch; }
+aside, .sidebar, .side, .side-notes, .side-notes-col, .rail, .article-aside {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #52615d;
+}
+aside h2, .sidebar h2, .rail h2 { font-size: 17px; line-height: 1.3; margin: 0 0 12px; }
+aside h3, .sidebar h3, .rail h3 { font-size: 15px; line-height: 1.35; margin: 0 0 10px; }
+aside p, .sidebar p, .rail p { margin: 0 0 12px; }
+aside a, .sidebar a, .rail a { font-weight: 600; }
+.side-note, .sidenote, .aside-item, .aside-note, .source-note,
+.source-card, .reference, .related, .callout, .note {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 15px 0 9px;
+  margin: 0 0 29px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.sidebar .side-note:first-child, .sidebar .source-card:first-child { margin-top: 0; }
+.side-note .label, .source-note .label, .source-card .label {
+  color: var(--muted); font-size: 12px; font-weight: 400;
+}
+.sidebar img, aside img { margin-bottom: 11px; }
+
+
+/* Фотографии связаны с предшествующим текстом. */
+figure { margin: 31px 0 42px; }
+figure > img, figure > picture > img { width: 100%; object-fit: contain; }
+figcaption, .caption, .photo-caption, .image-caption {
+  font-size: 13px;
+  line-height: 1.47;
+  color: var(--muted);
+  max-width: 570px;
+  margin-top: 10px;
+}
+figure + p { margin-top: 28px; }
+.image-wide, .wide-image, .fullbleed, .full-width, figure.wide {
+  width: min(100%, 1120px);
+  max-width: none;
+}
+.photo-pair, .image-pair, .comparison, .compare, .before-after,
+.photo-grid, .image-grid, .gallery, .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin: 26px 0 39px;
+}
+.photo-pair figure, .image-pair figure, .comparison figure,
+.before-after figure, .gallery figure { margin: 0; }
+.gallery img, .photo-grid img, .image-grid img { width: 100%; height: auto; object-fit: cover; }
+.gallery-3, .three-up, .triptych { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.gallery-3 img, .three-up img, .triptych img { width: 100%; }
+.gallery-3 figure, .three-up figure, .triptych figure { margin: 0; }
+figure img { border-radius: 2px; }
+figure a img { transition: opacity .16s ease; }
+figure a:hover img { opacity: .94; }
+
+
+/* Ритм длинного материала: текст / сравнение / большая фотография. */
+.section, .chapter, section.story-section { margin: 0 0 58px; }
+.section > h2:first-child, .chapter > h2:first-child { margin-top: 0; }
+.fact-row, .facts, .key-facts, .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  border-block: 1px solid var(--line);
+  padding: 22px 0;
+  margin: 32px 0 42px;
+}
+.fact, .fact-item { min-width: 0; }
+.fact strong, .fact-number { display: block; font-size: 23px; line-height: 1.2; margin-bottom: 5px; }
+.fact span, .fact-label { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.timeline { padding: 0; list-style: none; margin: 24px 0 40px; }
+.timeline > li { border-top: 1px solid var(--line); padding: 16px 0 12px; }
+.timeline > li:last-child { border-bottom: 1px solid var(--line); }
+.timeline time, .timeline .date { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+
+
+/* Таблицы только когда требуется реальное сравнение. */
+.table-wrap { width: 100%; overflow-x: auto; margin: 22px 0 36px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; margin: 22px 0 36px; }
+th, td { padding: 12px 13px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 700; }
+
+
+/* Раздел об уходе за брекетами и вторичные страницы. */
+.guide, .guide-content, .checklist { max-width: 760px; }
+.guide h2 { margin-top: 50px; }
+.product-grid, .products { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+.product, .product-card { border-top: 1px solid var(--line); padding-top: 16px; }
+.product h3, .product-card h3 { margin-top: 10px; }
+.back-link { display: inline-block; font-size: 14px; margin-bottom: 25px; }
+.site-footer, footer.site-footer { border-top: 1px solid var(--line); padding: 32px 0 52px; margin-top: 88px; color: var(--muted); font-size: 13px; }
+button, .button, .btn {
+  font: inherit;
+  color: var(--accent-dark);
+  background: #fff;
+  border: 1px solid #bfd4ce;
+  padding: 9px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #f3f8f6; }
+iframe { max-width: 100%; border: 0; }
+.video, .video-embed { aspect-ratio: 16 / 9; width: 100%; }
+.video iframe, .video-embed iframe { width: 100%; height: 100%; }
+
+
+/* Планшеты и телефоны: ссылки и врезки идут после смыслового фрагмента. */
+@media (max-width: 1000px) {
+  .layout, .article-layout, .reading-layout, .article-grid,
+  .main-grid, .content-grid, .columns, .two-columns {
+    grid-template-columns: minmax(0, 1fr) 225px;
+    column-gap: 32px;
+  }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; line-height: 1.66; }
+  .page, .site, .site-container, .container, .wrapper, .wrap,
+  .site-wrap, .shell, .article-shell { width: min(calc(100% - 36px), 650px); }
+  .layout, .article-layout, .reading-layout, .article-grid,
+  .main-grid, .content-grid, .columns, .two-columns {
+    display: block;
+  }
+  .sidebar, aside, .rail, .article-aside { margin: 30px 0 42px; }
+  h1 { font-size: clamp(34px, 8vw, 43px); line-height: 1.13; }
+  h2 { font-size: 26px; margin-top: 49px; }
+  h3 { font-size: 19px; margin-top: 30px; }
+  .article-header, .hero, .intro-block { margin: 28px 0 35px; }
+  .lead, .intro, .subtitle, .dek { font-size: 19px; }
+  .photo-pair, .image-pair, .comparison, .compare, .before-after,
+  .photo-grid, .image-grid, .gallery, .gallery-grid { gap: 10px; }
+  .fact-row, .facts, .key-facts, .stats { gap: 15px; }
+  blockquote { margin: 26px 0; padding-left: 18px; }
+  .site-footer { margin-top: 55px; }
+}
+@media (max-width: 470px) {
+  .page, .site, .site-container, .container, .wrapper, .wrap,
+  .site-wrap, .shell, .article-shell { width: calc(100% - 30px); }
+  .gallery-3, .three-up, .triptych { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .product-grid, .products { grid-template-columns: 1fr; }
+  .fact-row, .facts, .key-facts, .stats { grid-template-columns: 1fr; gap: 14px; }
+  .photo-pair, .image-pair, .comparison, .compare, .before-after { grid-template-columns: 1fr; }
+  .photo-pair > *, .image-pair > *, .comparison > *, .before-after > * { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+@media print {
+  body { font-size: 11pt; line-height: 1.42; }
+  .layout, .article-layout, .reading-layout, .article-grid { display: block; }
+  .sidebar, aside, nav, button { display: none !important; }
+  .page, .site, .container, .wrapper, .wrap { width: 100%; }
+  h1, h2, h3, figure { break-inside: avoid; }
+  a { color: inherit; }
+}
